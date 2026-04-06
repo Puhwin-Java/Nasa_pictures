@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NASA Picture Explorer</title>
+    <meta
+      name="description"
+      content="Explore NASA's Astronomy Picture of the Day with a bold, space-inspired interface."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Rajdhani:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-bg" aria-hidden="true"></div>
+
+    <header class="hero">
+      <p class="eyebrow">NASA APOD</p>
+      <h1>Daily Window Into The Cosmos</h1>
+    </header>
+
+    <main class="layout">
+      <section class="gallery card" aria-label="NASA image gallery">
+        <section class="controls controls-bar" aria-label="APOD controls">
+          <img
+            class="nasa-badge"
+            src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg"
+            alt="NASA logo"
+            width="118"
+            height="118"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+          <div class="controls-copy">
+            <h2>Choose A Date</h2>
+            <p>
+              Select any date from June 16, 1995 onward to load that day&apos;s featured image.
+            </p>
+          </div>
+          <form id="date-form" class="control-row">
+            <label for="apod-date" class="sr-only">APOD date</label>
+            <input id="apod-date" name="apod-date" type="date" required />
+            <button type="submit">Load Photo</button>
+          </form>
+          <button id="today-button" class="secondary-button" type="button">
+            Back To Today
+          </button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <div class="gallery-header">
+          <h2>Recent Gallery</h2>
+          <p>Showing 9 recent APOD images. Use View Details on a card to expand info.</p>
+        </div>
+        <div id="gallery-grid" class="gallery-grid">
+          <div class="loading-shell">Loading gallery...</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Data source:
+      <a href="https://api.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA Open APIs</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
